@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VectorFlow</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet"/>
+</head>
+
+<body class="bg-[#0f0f11] text-zinc-200 h-screen overflow-hidden font-sans">
+
+<header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-[#1c1c1f] px-3 py-2 rounded-xl shadow-lg flex items-center gap-2 border border-zinc-700">
+  <button class="toolbar-btn" data-tool="select"><i class="ri-cursor-line"></i></button>
+   <button class="toolbar-btn" data-tool="pencil"><i class="ri-pencil-line"></i></button>
+<button class="toolbar-btn" data-tool="rectangle"><i class="ri-rectangle-line"></i></button>
+<button class="toolbar-btn" data-tool="circle"><i class="ri-circle-line"></i></button>
+<button class="toolbar-btn" data-tool="triangle"><i class="ri-triangle-line"></i></button>
+<button class="toolbar-btn" data-tool="text"><i class="ri-t-box-line"></i></button>
+  <button class="toolbar-btn" data-tool="image"><i class="ri-image-add-line"></i></button>
+
+  <div class="w-px h-5 bg-zinc-600 mx-1"></div>
+
+  <button class="toolbar-btn"><i class="ri-arrow-go-back-line"></i></button>
+  <button class="toolbar-btn"><i class="ri-arrow-go-forward-line"></i></button>
+
+  <div class="w-px h-5 bg-zinc-600 mx-1"></div>
+
+  <button class="px-3 py-1.5 text-xs rounded-lg bg-blue-600 hover:bg-blue-700 text-white">
+    Export
+  </button>
+</header>
+
+<div class="flex h-full">
+
+  <aside class="w-64 bg-[#18181b] border-r border-zinc-800 flex flex-col">
+    <h1 class="px-4 py-3 text-xl font-semibold tracking-wide border-b border-zinc-800">VectorFlow</h1>
+    <h2 class="px-4 py-3 text-sm font-semibold tracking-wide border-b border-zinc-800">
+      Layers
+    </h2>
+
+    <ul class="flex-1 overflow-y-auto text-sm">
+      <li class="layer-item active">Rectangle 1</li>
+      <li class="layer-item">Circle 1</li>
+    </ul>
+  </aside>
+
+  <main class="flex-1 relative flex items-center justify-center bg-[#0f0f11]">
+
+    <div class="absolute inset-0 opacity-[0.08]"
+      style="background-image: radial-gradient(#ffffff 1px, transparent 1px);
+             background-size: 18px 18px;">
+    </div>
+
+    <svg id="canvas"
+      class="relative z-10 w-full h-screen bg-zinc-800 shadow-2xl">
+    </svg>
+
+    <div class="absolute bottom-6 bg-[#1c1c1f] px-4 py-1.5 rounded-full text-xs flex gap-4 border border-zinc-700">
+      <span>-</span>
+      <span>100%</span>
+      <span>+</span>
+    </div>
+  </main>
+
+ <aside class="w-72 h-screen bg-[#18181b] border-l border-zinc-800 px-4 py-5 flex flex-col gap-6 text-[11px]">
+
+  <!-- HEADER -->
+  <h3 class="uppercase tracking-widest text-zinc-400">
+    Properties
+  </h3>
+
+  <!-- SIZE / POSITION -->
+  <div class="flex flex-col gap-3">
+    <div class="grid grid-cols-2 gap-2">
+      <div>
+        <label class="prop-label">W</label>
+        <input class="prop-input" value="320"/>
+      </div>
+      <div>
+        <label class="prop-label">H</label>
+        <input class="prop-input" value="180"/>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2">
+      <div>
+        <label class="prop-label">X</label>
+        <input class="prop-input" value="0"/>
+      </div>
+      <div>
+        <label class="prop-label">Y</label>
+        <input class="prop-input" value="0"/>
+      </div>
+    </div>
+  </div>
+
+  <div class="h-px bg-zinc-800"></div>
+
+  <!-- APPEARANCE -->
+  <div class="flex flex-col gap-4">
+
+    <h4 class="text-zinc-300 text-xs font-medium">
+      Appearance
+    </h4>
+
+    <!-- OPACITY + RADIUS -->
+    <div class="grid grid-cols-2 gap-3">
+
+      <!-- Opacity -->
+      <div class="flex flex-col gap-1.5">
+        <label class="prop-label">Opacity</label>
+        <div class="flex items-center gap-2 bg-[#0f0f11] border border-zinc-700 rounded-md px-2 h-9">
+          <span class="text-zinc-400">◌</span>
+          <input
+            class="bg-transparent outline-none w-full text-zinc-200"
+            value="100%"
+          />
+        </div>
+      </div>
+
+      <!-- Radius -->
+      <div class="flex flex-col gap-1.5">
+        <label class="prop-label">Corner radius</label>
+        <div class="flex items-center gap-2 bg-[#0f0f11] border border-zinc-700 rounded-md px-2 h-9">
+          <span class="text-zinc-400">◻</span>
+          <input
+            class="bg-transparent outline-none w-full text-zinc-200"
+            value="0"
+          />
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BACKGROUND COLOR -->
+    <div class="flex flex-col gap-1.5">
+      <label class="prop-label">Background</label>
+
+      <div class="flex items-center gap-2 bg-[#0f0f11] border border-zinc-700 rounded-md px-2 h-9 relative">
+        <input type="color" class="absolute inset-0 opacity-0 cursor-pointer"/>
+
+        <div class="w-4 h-4 rounded bg-[#222222] border border-zinc-600"></div>
+
+        <input
+          class="bg-transparent outline-none flex-1 text-zinc-200"
+          value="#222222"
+          readonly
+        />
+
+        <span class="text-zinc-400">100%</span>
+      </div>
+    </div>
+
+    <!-- FILL -->
+    <div class="flex flex-col gap-1.5">
+      <label class="prop-label">Fill</label>
+
+      <div class="flex items-center gap-2 bg-[#0f0f11] border border-zinc-700 rounded-md px-2 h-9 relative">
+        <input type="color" class="absolute inset-0 opacity-0 cursor-pointer"/>
+
+        <div class="w-4 h-4 rounded bg-[#D9D9D9] border border-zinc-600"></div>
+
+        <input
+          class="bg-transparent outline-none flex-1 text-zinc-200"
+          value="#D9D9D9"
+          readonly
+        />
+
+        <span class="text-zinc-400">100%</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DELETE -->
+  <button
+    class="mt-auto h-9 rounded-md bg-red-500/10 border border-red-500 text-red-400 hover:bg-red-500 hover:text-white transition"
+  >
+    Delete
+  </button>
+
+</aside>
+
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

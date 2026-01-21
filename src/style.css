@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+*::-webkit-scrollbar{
+    display: none;
+}
+
+.toolbar-btn {
+  color: #a1a1aa;
+  font-size: 18px;
+  padding: 6px;
+  border-radius: 8px;
+}
+.toolbar-btn:hover {
+  background: #27272a;
+  color: white;
+}
+.layer-item {
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.layer-item:hover {
+  background: #27272a;
+}
+.layer-item.active {
+  background: rgba(59,130,246,0.15);
+  color: #60a5fa;
+  border-left: 3px solid #3b82f6;
+}
+.prop-label {
+  font-size: 10px;
+  color: #9ca3af;
+  margin-bottom: 4px;
+  display: block;
+}
+.prop-input {
+  width: 100%;
+  background: #0f0f11;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 12px;
+  color: #e5e7eb;
+}
+
+
+.selected {
+  stroke: #3b82f6;
+  stroke-width: 1.5;
+  stroke-dasharray: 4;
+}
+
+.active-select {
+  stroke: #60a5fa;
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+
+/* 
+text.selected {
+  stroke-width: 1;
+} */
+
+
+text {
+  pointer-events: all;
+  cursor: text;
+}
+
+
+
